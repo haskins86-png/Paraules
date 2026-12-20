@@ -73,10 +73,7 @@ function say(t){
  const who=document.querySelectorAll('#hosts .cat')[Math.random()<.5?0:1];
  document.querySelectorAll('.cat.talk').forEach(c=>c.classList.remove('talk'));
  if(who){who.classList.add('talk');clearTimeout(talkTimer);talkTimer=setTimeout(()=>who.classList.remove('talk'),Math.min(4000,600+t.length*55))}
- if(!S.veu||!hasTTS)return;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.toLowerCase());
-  const v=voices.find(v=>/^ca/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang='ca-ES';
-  u.rate=.9;u.pitch=1.25;u.onend=()=>{if(who)who.classList.remove('talk')};speechSynthesis.speak(u)}catch(e){}}
+ if(!S.veu)return;if(window.VEU)VEU.say(t)}
 
 /* =====================================================================
    LES GATETES (dibuix vectorial)
@@ -415,7 +412,7 @@ $('#d-again').onclick=()=>{SFX.tap();startSession(ses.act)};
 $('#t-alb').onclick=()=>{audio();SFX.tap();openAlbum()};
 $('#al-back').onclick=()=>{SFX.tap();show('home')};
 $('#t-snd').onclick=()=>{S.snd=S.snd?0:1;store();togUI();audio();SFX.tap()};
-$('#t-veu').onclick=()=>{S.veu=S.veu?0:1;store();togUI();if(S.veu)say('Hola!');else if(hasTTS)speechSynthesis.cancel()};
+$('#t-veu').onclick=()=>{audio();VEU.panel(()=>!!S.veu,v=>{S.veu=v?1:0;store();togUI()})};
 const nm=$('#nm');nm.value=S.name;
 nm.oninput=()=>{const v=nm.value.toUpperCase().replace(/[^A-ZÀÁÈÉÍÏÒÓÚÜÇÑ]/g,'').slice(0,10);if(nm.value!==v)nm.value=v;S.name=v;store()};
 nm.onkeydown=e=>{if(e.key==='Enter')nm.blur()};

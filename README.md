@@ -58,3 +58,7 @@ Tot és a `game.js`:
 - `CATS`: colors de la Gini i la Bitsi.
 - `STICKERS`: els adhesius de l'àlbum.
 - `OBJS`: els objectes per comptar.
+
+## Veu més natural
+Toca 🗣️ per triar i provar la veu (el joc tria sol la més natural de la tauleta).
+Per tenir una veu més humana: iPad → Configuració → Accessibilitat → Contingut llegit → Veus → Català → **Montserrat (millorada)** o **Jordi (millorada)**. Android: motor de text a veu de Google amb les dades de veu en català.
